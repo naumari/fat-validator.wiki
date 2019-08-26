@@ -18,7 +18,7 @@ export default {
 
 之后，你需要在 `<template />` 内引入的组件内引入 `v-validate.input.blur="'name'"` 指令来关联组件、触发事件以及校验规则。
 
-```
+```html
 <form-item title="姓名" info="姓名不能修改" :warn="validateResult.name">
    <el-input
       v-model="name"
