@@ -23,12 +23,14 @@ export default {
    <el-input
       v-model="name"
       placeholder="请输入内容"
-      v-validate.input.blur="'name'"
+      v-validate.input="'name'"
+      @blur="$validator.validate('name')"
    />
 </form-item>
 // .input 等后缀代表，触发检验规则的时机，也就是事件
 // ="'name'" 代表其校验规则
 // validateResult.name 代表检验结果，成功为 ''，失败则显示 warn 字段
+// @blur="$validator.validate('name')" 添加blur也触发校验
 ```
 
 校验规则维护在 `<script />` 中，例如
